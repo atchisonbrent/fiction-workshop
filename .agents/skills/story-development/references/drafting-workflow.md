@@ -75,7 +75,11 @@ promote an exploratory passage or proposed fix into accepted state.
 
 ## 4. Check development across the arc
 
-At meaningful movement boundaries, compare the actual draft to the outline.
+At meaningful movement boundaries, compare the actual draft to the outline
+and the reader experience promised in §1, regardless of whether the supervisor
+or a delegated writer drafted it. Continuity alone does not establish that the
+promised experience is delivered. Consider the existing independent editorial
+review guidance at an early movement boundary before later chapters build on it.
 Trace recurring conversations by participants, purpose, new knowledge, changed
 relationship and outcome. If two exchanges perform the same work, consider
 cutting, combining, summarizing, or changing their function. Different vocabulary
@@ -87,6 +91,42 @@ voice defect is systemic, inspect that character's earlier and later scenes,
 including quieter appearances, rather than patching the reported example alone.
 Repair structure before expensive final line polish. An arc checkpoint does not
 replace whole-work convergence and final reading in scope-and-expansion.md.
+
+## Optional: bounded production handoffs
+
+Use this mode when delegating a sequence to a writer. It separates production
+from supervisor acceptance, not autonomous work from reader approval: §2 still
+applies, and the supervisor need not ask the reader to approve each batch.
+Choose a coherent sequence and explicit stopping point, not a universal chapter
+or word quota. Keep one active writer for that scope, including the supervisor;
+verify the prior writer has stopped before transferring ownership. Host execution,
+permissions and notification handling belong to a separately qualified host
+procedure, which this reference neither supplies nor assumes.
+
+A short assignment can use the existing notes rather than a new schema:
+
+```text
+Base: <accepted commit or content hashes>; read <predecessor and dependencies>.
+Goal and stop: <one sequence, intended experience, final boundary>.
+Candidate output: <named paths outside accepted manuscript/canon/release>.
+Do not alter accepted source, publish, delegate, or start the next sequence.
+Return: revision actually read, candidate paths, complete/blocked/partial status,
+source coverage and gaps, consequential proposed changes, unresolved concerns.
+```
+
+These path and dispatch conventions are not a security sandbox or automatic
+lock. Before acceptance, the supervisor reads the full candidate, transitions
+and relevant dependencies under §3–4, checks the writer's coverage claim against
+source, and inspects changes against the accepted base for unexpected edits.
+If the base moved, reconcile or redirect the candidate rather than merging it
+blindly. Record accept, repair or redirect with the candidate identity and reason
+in existing notes. Acceptance means coherent enough to continue, not final polish.
+Do not queue a dependent assignment before checking that acceptance record;
+read-only review may proceed against a named immutable snapshot.
+
+Session continuity is optional; accepted files remain authoritative. This is a
+bounded coordination convention, not evidence that delegation produces better
+prose or replaces the whole-work review below.
 
 ## 5. Finish with evidence, not perpetual polishing
 
