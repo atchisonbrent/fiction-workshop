@@ -133,10 +133,17 @@ When prose is split into `working/chapters/*.md`, every established fact's
 Facts inherited unchanged from an ancestor release keep their original
 provenance even when it predates this rule.
 
-Regenerate `working/manuscript.md` by sorting chapter paths lexicographically
-(use zero-padded numeric prefixes), stripping trailing newlines from each file,
-joining them with exactly `\n\n---\n\n`, and appending one final newline. The
-validator rejects a stale aggregate.
+Regenerate `working/manuscript.md` after any chapter edit:
+
+```text
+python3 <SKILL_DIR>/scripts/assemble_manuscript.py <path-to-story> [--check]
+```
+
+It sorts chapter paths lexicographically (use zero-padded numeric prefixes),
+strips trailing newlines from each file, joins them with exactly
+`\n\n---\n\n`, and appends one final newline. `--check` writes nothing and
+exits 1 when the aggregate is missing or stale. The validator rejects a stale
+aggregate.
 
 Completion: accepted prose and state agree, and every new established fact has
 provenance that resolves to real text.
