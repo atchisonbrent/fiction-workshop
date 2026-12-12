@@ -116,9 +116,13 @@ class ExportStoryTests(unittest.TestCase):
         import hashlib
         data['files']['approved-draft.md'] = hashlib.sha256(draft.read_bytes()).hexdigest()
         manifest.write_text(json.dumps(data, indent=2) + '\n')
-        result = self.run_export()
+        result = self.run_export('--check-chapters')
         self.assertEqual(result.returncode, 0, result.stderr)
-        with zipfile.ZipFile(self.story / 'exports/reading-v1/story.epub') as book:
+        dest = self.story / 'exports/reading-v1'
+        receipt = json.loads((dest / 'receipt.json').read_text())
+        self.assertEqual(receipt['chapter_check'],
+                         {'chapters': 2, 'paragraphs': 3, 'scene_breaks': 1})
+        with zipfile.ZipFile(dest / 'story.epub') as book:
             opf = book.read('EPUB/content.opf').decode()
             spine = opf[opf.index('<spine'):opf.index('</spine>')]
             self.assertNotIn('idref="nav"', spine)

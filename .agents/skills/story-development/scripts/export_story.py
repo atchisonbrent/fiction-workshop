@@ -18,6 +18,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from verify_chapters import verify_chapters
 from validate_story import RELEASE_ID_RE, validate_story
 
 
@@ -192,7 +193,7 @@ def add_illustrations(doc: dict, manifest: Path, story: Path,
 
 def export_story(story: Path, release: str, edition: str, title: str,
                  author: str, language: str, rights: str,
-                 illustrations: Path | None = None) -> Path:
+                 illustrations: Path | None = None, check_chapters: bool = False) -> Path:
     for label, value in (('title', title), ('author', author),
                          ('language', language), ('rights', rights)):
         if not value.strip():
@@ -248,6 +249,7 @@ def export_story(story: Path, release: str, edition: str, title: str,
                  *toc, '--split-level=1', '-o', name],
                 data=payload, cwd=stage)
         correct_epub_headings(stage / 'story.epub')
+        counts = verify_chapters(stage / 'story.epub', doc['blocks']) if check_chapters else None
         check = run(['epubcheck', 'story.epub'], cwd=stage)
         (stage / 'story.md').write_bytes(manuscript)
         (stage / 'epubcheck.txt').write_text(check, encoding='utf-8')
@@ -260,6 +262,8 @@ def export_story(story: Path, release: str, edition: str, title: str,
             'epubcheck_version': run(['epubcheck', '--version'], cwd=stage).strip(),
             'files': {p.name: digest(p.read_bytes()) for p in sorted(stage.iterdir())},
         }
+        if counts is not None:
+            receipt['chapter_check'] = counts
         if art is not None:
             receipt['illustrations'] = art
         (stage / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n',
@@ -279,6 +283,8 @@ def export_story(story: Path, release: str, edition: str, title: str,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('story', type=Path)
+    parser.add_argument('--check-chapters', action='store_true',
+                        help='compare simple text chapters, scene breaks and contents in spine order')
     parser.add_argument('--illustrations', type=Path,
                         help='opt-in local illustration manifest for this edition')
     for name in ('release', 'edition', 'title', 'author', 'language', 'rights'):
@@ -286,7 +292,8 @@ def main() -> int:
     args = parser.parse_args()
     try:
         output = export_story(args.story, args.release, args.edition, args.title,
-                              args.author, args.language, args.rights, args.illustrations)
+                              args.author, args.language, args.rights, args.illustrations,
+                              args.check_chapters)
     except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
         print(f'export failed: {exc}', file=sys.stderr)
         return 1

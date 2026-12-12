@@ -67,6 +67,22 @@ Do not run concurrent exporters or edit/swap directories while exporting: this
 local CLI is not a hostile-filesystem or multi-writer service. It makes no
 byte-reproducibility promise across converter versions or timestamps.
 
+## Optional chapter comparison
+
+Use `--check-chapters` with the exporter for a plain novel with one level-one
+heading per chapter after normalization. The check reads the generated Pandoc
+EPUB in OPF spine order, checks contents labels and section links, and compares
+each heading, paragraph and scene rule against the post-assembly Pandoc document.
+Success adds chapter, paragraph and scene break counts to `receipt.json`.
+A mismatch stops export before the edition directory is created.
+
+This narrow check supports prose, ordinary emphasis, smart quotes and breaks.
+It rejects unsupported inputs such as illustrations, lists, notes, subheadings
+and front matter before chapter one. It assumes the packaging produced by the
+tested Pandoc EPUB writer. Whitespace is normalized. It cannot detect input
+lost during Markdown parsing, changed styling, or reader layout problems.
+Review the source and test a reader separately.
+
 ## Optional illustrations
 
 For scene selection, reference consistency, grading and resumable generation,
